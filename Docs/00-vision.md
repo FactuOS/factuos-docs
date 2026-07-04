@@ -64,17 +64,9 @@ Ejemplos:
 
 FactuOS no busca ser únicamente un sistema de facturación electrónica.
 
-La visión a largo plazo es convertirse en una plataforma integral de gestión empresarial que permita administrar diferentes áreas del negocio:
+La visión a largo plazo es evolucionar hacia una plataforma integral de gestión empresarial (inventario, POS, compras, reportes avanzados, app móvil y API pública).
 
-- Facturación electrónica.
-- Inventario.
-- Punto de venta (POS).
-- Compras.
-- Proveedores.
-- Reportes financieros.
-- Dashboard empresarial.
-- Aplicación móvil.
-- Integraciones mediante API.
+> Para consultar la planificación por versiones y la definición de módulos futuros, referirse a [01-roadmap.md](file:///Users/ti04/Documents/Jesus/ProjectGitHUb/Factura/factuos-docs/Docs/01-roadmap.md) y [04-modulos.md](file:///Users/ti04/Documents/Jesus/ProjectGitHUb/Factura/factuos-docs/Docs/04-modulos.md).
 
 ---
 

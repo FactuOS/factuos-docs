@@ -52,74 +52,44 @@ FactuOS utilizará una arquitectura cliente-servidor basada en una aplicación w
 
 # Componentes del sistema
 
+> Para el detalle completo y justificación del stack tecnológico, consultar [02-stack.md](file:///Users/ti04/Documents/Jesus/ProjectGitHUb/Factura/factuos-docs/Docs/02-stack.md).
+
 ## 1. Frontend Web
 
-Tecnología:
-
-* Vue 3.
-* TypeScript.
-* Vite.
-
-Responsabilidad:
-
-El frontend será la interfaz utilizada por los usuarios para interactuar con FactuOS.
+El frontend será la interfaz desacoplada (SPA) utilizada por los usuarios para interactuar con FactuOS.
 
 Funciones principales:
 
-* Mostrar información.
+* Mostrar información e interfaz interactiva.
 * Capturar datos ingresados por usuarios.
-* Gestionar navegación.
-* Consumir servicios del backend.
+* Gestionar navegación del cliente.
+* Consumir la API REST del backend.
 * Mostrar estados y respuestas del sistema.
 
-El frontend no tendrá lógica crítica del negocio, solamente será responsable de la experiencia del usuario.
+El frontend no contiene lógica crítica de negocio.
 
 ---
 
 ## 2. Backend API
 
-Tecnología:
-
-* Laravel.
-* PHP.
-
-Responsabilidad:
-
-El backend será el núcleo del sistema.
+El backend será el núcleo del sistema y proveedor de la API REST.
 
 Se encargará de:
 
-* Lógica del negocio.
-* Validación de información.
-* Autenticación.
-* Autorización.
-* Gestión de usuarios.
-* Procesamiento de comprobantes.
+* Lógica del negocio y validaciones.
+* Autenticación y autorización (tokens).
+* Gestión de usuarios y empresas.
+* Procesamiento de comprobantes y firma XML.
 * Comunicación con SUNAT.
-* Generación de documentos.
+* Generación de documentos PDF.
 
 ---
 
 ## 3. Base de datos
 
-Tecnología:
-
-* PostgreSQL.
-
 Responsabilidad:
 
-Almacenar la información del sistema.
-
-Datos principales:
-
-* Usuarios.
-* Empresas.
-* Clientes.
-* Servicios.
-* Productos.
-* Comprobantes.
-* Detalles de documentos.
-* Configuraciones.
+Almacenar de forma relacional y persistente la información del sistema (usuarios, empresas, clientes, servicios, productos, comprobantes y configuraciones).
 
 ---
 
@@ -361,11 +331,4 @@ La información empresarial y tributaria debe estar protegida.
 
 # Futuras extensiones
 
-La arquitectura permitirá incorporar:
-
-* Aplicación móvil.
-* API pública.
-* Integraciones externas.
-* Módulos adicionales.
-* Sistema multiempresa.
-* Inteligencia artificial para análisis empresarial.
+La arquitectura desacoplada está diseñada modularmente para escalar e incorporar en versiones posteriores módulos de inventario, POS, compras, app móvil, API pública y multiempresa (consultar detalles en [01-roadmap.md](file:///Users/ti04/Documents/Jesus/ProjectGitHUb/Factura/factuos-docs/Docs/01-roadmap.md)).
