@@ -18,6 +18,75 @@ El esquema está escrito en formato DBML y organizado por áreas funcionales: ta
 // TABLAS DEL SISTEMA (LARAVEL)
 // ============================================
 
+Table cache {
+  key varchar [primary key]
+  value text [not null]
+  expiration integer [not null]
+}
+
+Table cache_locks {
+  key varchar [primary key]
+  owner varchar [not null]
+  expiration integer [not null]
+}
+
+Table failed_jobs {
+  id bigint [primary key, increment]
+  uuid varchar [unique, not null]
+  connection text [not null]
+  queue text [not null]
+  payload text [not null]
+  exception text [not null]
+}
+
+Table jobs {
+  id bigint [primary key, increment]
+  queue varchar [not null]
+  payload text [not null]
+  attempts smallint [not null]
+  reserved_at integer
+  available_at integer [not null]
+  created_at integer [not null]
+}
+
+Table job_batches {
+  id varchar [primary key]
+  name varchar [not null]
+  total_jobs integer [not null]
+  pending_jobs integer [not null]
+  failed_jobs integer [not null]
+  failed_job_ids text [not null]
+  options text
+  cancelled_at integer
+  created_at integer [not null]
+  finished_at integer
+}
+
+Table migrations {
+  id integer [primary key, increment]
+  migration varchar [not null]
+  batch integer [not null]
+}
+
+Table password_reset_tokens {
+  email varchar [primary key]
+  token varchar [not null]
+  created_at timestamp
+}
+
+Table personal_access_tokens {
+  id bigint [primary key, increment]
+  tokenable_type varchar [not null]
+  tokenable_id bigint [not null]
+  name text [not null]
+  token varchar(64) [unique, not null]
+  abilities text
+  last_used_at timestamp
+  expires_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
 Table sessions {
   id varchar [primary key]
   user_id bigint
@@ -25,6 +94,18 @@ Table sessions {
   user_agent text
   payload text [not null]
   last_activity integer [not null]
+}
+
+Table settings {
+  id bigint [primary key, increment]
+  key varchar [unique, not null]
+  value text
+  label varchar [not null]
+  group varchar [default: 'general']
+  type varchar [default: 'text']
+  order integer [default: 0]
+  created_at timestamp
+  updated_at timestamp
 }
 
 // ============================================
